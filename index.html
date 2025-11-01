@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mariel</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { height: 100%; width: 100%; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; background: #000; }
+
+    /* Pantalla principal */
+    #main-screen { height: 100vh; position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+    #main-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: brightness(0.6); }
+    #star { position: absolute; width: 0; height: 0; color: white; z-index: 2; animation: moveStar 10s ease-in-out forwards; cursor: default; filter: drop-shadow(0 0 8px white); }
+    #star::before { content: '★'; font-size: 40px; display: block; animation: glow 1.5s infinite alternate; }
+    @keyframes glow { from { filter: drop-shadow(0 0 5px white); opacity: 0.8; } to { filter: drop-shadow(0 0 20px white); opacity: 1; } }
+    @keyframes moveStar { 0%{top:10%;left:5%}25%{top:20%;left:80%}50%{top:60%;left:10%}75%{top:40%;left:70%}100%{top:50%;left:50%} }
+
+    /* Pantallas ocultas */
+    #poetry-screen, #question-screen, #final-screen { display: none; height: 100vh; position: relative; overflow-y: auto; background: #000; color: #fff; text-align: center; padding: 40px 20px; }
+
+    /* Videos de fondo */
+    #video-bg, #final-video, #question-video { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: brightness(0.4); }
+
+    /* Contenido */
+    #poetry-content, #question-content, #final-message { position: relative; z-index: 10; max-width: 700px; margin: 0 auto; font-size: 1.4rem; line-height: 1.6; user-select: none; }
+
+    /* Botón de corazón */
+    #heart-btn { position: relative; margin-top: 40px; font-size: 2rem; background: transparent; border: none; color: #ff4b5c; cursor: pointer; transition: transform 0.3s; }
+    #heart-btn:hover { transform: scale(1.3); }
+
+    /* Botones de pregunta */
+    #yes-btn, #no-btn { padding: 10px 20px; margin: 20px; font-size: 1.2rem; cursor: pointer; border: none; border-radius: 10px; }
+    #yes-btn { background-color: rgba(170, 207, 255, 0.933); color: #000; }
+    #no-btn { position: absolute; background-color: #fffbbe; color: #000; }
+  </style>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function() { emailjs.init("WoOC9xkWShPHv5tn6"); })();
+  </script>
+</head>
+<body>
+
+<!-- Pantalla principal -->
+<div id="main-screen">
+  <video id="main-video" autoplay muted loop>
+    <source src="c:\Users\JIMENA\Downloads\estrella.mp4" type="video/mp4">
+    Tu navegador no soporta video en HTML5.
+  </video>
+  <div id="star" title="Haz clic en la estrella"></div>
+</div>
+
+<!-- Música inicial -->
+<audio id="music" loop>
+  <source src="c:\Users\JIMENA\Downloads\kvkl.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio.
+</audio>
+
+<!-- Pantalla poesía -->
+<div id="poetry-screen">
+  <video id="video-bg" autoplay loop muted>
+    <source src="c:\Users\JIMENA\Downloads\poesi.mp4" type="video/mp4">
+    Tu navegador no soporta video en HTML5.
+  </video>
+  <div id="poetry-content">
+     <p>
+      Me enamoré de <em>Mariel</em><br>
+      aunque estemos lejos,<br>
+      como quien guarda un secreto<br>
+      que late en silencio.
+    </p>
+    <br>
+    <p>
+      Tus ojos, <strong>miel verdosos</strong>,<br>
+      guardan calma y fuego a la vez,<br>
+      me llevan a un lugar<br>
+      donde todo se detiene<br>
+      y solo existes tú.
+    </p>
+    <br>
+    <p>
+      Tu sonrisa calma mi mente<br>
+      y me hace perder la razón,<br>
+      como si el mundo entero<br>
+      se volviera pequeño.
+    </p>
+    <br>
+    <p>
+      Me siento fuera del tiempo,<br>
+      como si el aire cambiara<br>
+      cada vez que te imagino<br>
+      y cada vez que me hablas.
+    </p>
+    <br>
+    <p>
+      Cada palabra tuya<br>
+      llega suave a mi pecho<br>
+      y hace que mi <strong>corazón</strong><br>
+      vibre y se encienda.
+    </p>
+    <br>
+    <p>
+      Aunque no estés cerca,<br>
+      siento que te tengo,<br>
+      como quien espera un abrazo<br>
+      que nunca llega, pero sabe.
+    </p>
+    <br>
+    <p>
+      <em>Mariel</em>, soy esa <strong>estrella</strong><br>
+      que brilla en el cielo inmenso,<br>
+      buscando su lugar<br>
+      entre millones,<br>
+      pero solo queriendo<br>
+      que tu luz me encuentre.
+    </p>
+    <br> 
+    <button id="heart-btn">❤️</button>
+  </div>
+</div>
+
+<!-- Pantalla pregunta -->
+<div id="question-screen">
+  <video id="question-video" autoplay loop muted playsinline>
+    <source src="c:\Users\JIMENA\Downloads\origi gato.mp4" type="video/mp4">
+    Tu navegador no soporta video en HTML5.
+  </video>
+
+  <div id="question-content" style="
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+">
+  <h2>Anhelo poder ser tu novia, ojitos de gatito. ¿Me dejarías?</h2>
+  <button id="yes-btn" style="margin: 10px; padding: 10px 20px; font-size: 18px; border-radius: 10px;">Sí ᰔ𓃠</button>
+  <button id="no-btn" style="margin: 10px; padding: 10px 20px; font-size: 18px; border-radius: 10px;">No (ᓀ‸ᓂ)</button>
+</div>
+
+
+    <!-- Música de pantalla de pregunta -->
+    <audio id="question-music" loop>
+      <source src="c:\Users\JIMENA\Downloads\gatito.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Pantalla de aceptar -->
+    <div id="final-message" style="display: none; text-align: center; margin-top: 20px;">
+      <h1>Ahora somos novias 💕</h1>
+      <audio id="accept-music" loop>
+        <source src="c:\Users\JIMENA\Downloads\ñ.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+  </div>
+</div>
+
+<!-- Pantalla final -->
+<div id="final-screen">
+  <video id="final-video" autoplay loop muted>
+    <source src="c:\Users\JIMENA\Downloads\fina.mp4" type="video/mp4">
+    Tu navegador no soporta video en HTML5.
+  </video>
+  <div id="final-message" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #fff;">
+    <h1>Ahora somos novias, somos una pareja 💖</h1>
+  </div>
+</div>
+
+<script>
+  const star = document.getElementById('star');
+  const mainScreen = document.getElementById('main-screen');
+  const poetryScreen = document.getElementById('poetry-screen');
+  const questionScreen = document.getElementById('question-screen');
+  const finalScreen = document.getElementById('final-screen');
+  const heartBtn = document.getElementById('heart-btn');
+  const music = document.getElementById('music');
+  const questionMusic = document.getElementById('question-music');
+  const acceptMusic = document.getElementById('accept-music');
+  const yesBtn = document.getElementById('yes-btn');
+  const noBtn = document.getElementById('no-btn');
+
+  let interval;
+
+  // Hacer la estrella clicable
+  star.addEventListener('animationend', () => { star.style.cursor = 'pointer'; });
+  star.addEventListener('click', () => {
+    mainScreen.style.display = 'none';
+    poetryScreen.style.display = 'block';
+    music.play();
+  });
+
+  // Botón de corazón
+  heartBtn.addEventListener('click', () => {
+    poetryScreen.style.display = 'none';
+    questionScreen.style.display = 'flex';
+    music.pause();
+    music.currentTime = 0;
+
+    questionMusic.play();
+
+    moveNoBtn();
+    interval = setInterval(moveNoBtn, 1200);
+  });
+
+  // Botón Sí
+  yesBtn.addEventListener('click', () => {
+    emailjs.send('service_emv74js', 'template_9d5ph88', { respuesta: 'Sí, acepto' })
+      .then((response) => { console.log('Correo enviado:', response); })
+      .catch((error) => { console.error('Error al enviar correo:', error); });
+
+    // Mostrar pantalla final y reproducir música de aceptación
+    questionScreen.style.display = 'none';
+    finalScreen.style.display = 'flex';
+    questionMusic.pause();
+    questionMusic.currentTime = 0;
+
+    acceptMusic.play();
+    clearInterval(interval);
+  });
+
+  // Función para mover el botón No
+  function moveNoBtn() {
+    const container = document.getElementById('question-content');
+    const maxX = container.offsetWidth - noBtn.offsetWidth;
+    const maxY = container.offsetHeight - noBtn.offsetHeight;
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+    noBtn.style.left = randomX + 'px';
+    noBtn.style.top = randomY + 'px';
+  }
+</script>
+
+</body>
+</html>
